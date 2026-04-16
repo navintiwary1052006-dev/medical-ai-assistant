@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBot — AI Medical Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="20" fill="url(#grad1)"/>
+            <path d="M20 10v20M10 20h20" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">MediBot</span>
+          <span class="logo-tagline">AI Health Assistant</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Quick Topics</p>
+      <div class="quick-topics">
+        <button class="topic-chip" data-topic="I'm experiencing headaches frequently. What could be the causes?">🤕 Headaches</button>
+        <button class="topic-chip" data-topic="What are common symptoms of diabetes and how is it managed?">🩸 Diabetes</button>
+        <button class="topic-chip" data-topic="What are the warning signs of a heart attack?">❤️ Heart Health</button>
+        <button class="topic-chip" data-topic="How can I improve my sleep quality naturally?">😴 Sleep Issues</button>
+        <button class="topic-chip" data-topic="I'm feeling anxious and stressed. What can help?">🧠 Mental Health</button>
+        <button class="topic-chip" data-topic="What vaccines are recommended for adults?">💉 Vaccines</button>
+        <button class="topic-chip" data-topic="How do I read my blood test results?">🔬 Lab Results</button>
+        <button class="topic-chip" data-topic="What are healthy eating habits for weight management?">🥗 Nutrition</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Emergency</p>
+      <div class="emergency-card">
+        <div class="emergency-icon">🚨</div>
+        <div class="emergency-text">
+          <strong>Medical Emergency?</strong>
+          <p>Call <strong>112</strong> (India) or go to your nearest emergency room immediately.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Mental Health Support</p>
+      <div class="support-links">
+        <a href="tel:iCall" class="support-link">
+          <span class="support-dot green"></span>
+          iCall: 9152987821
+        </a>
+        <a href="tel:Vandrevala" class="support-link">
+          <span class="support-dot blue"></span>
+          Vandrevala: 1860-2662-345
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="disclaimer">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+        <p>MediBot provides general health information only — not medical diagnosis or treatment. Always consult a qualified healthcare professional.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Overlay ── -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ── Main Content ── -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+
+      <div class="topbar-center">
+        <div class="status-dot"></div>
+        <span>MediBot is online</span>
+      </div>
+
+      <button class="clear-btn" id="clearBtn" title="Clear conversation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        <span>Clear</span>
+      </button>
+    </header>
+
+    <!-- Chat Area -->
+    <div class="chat-area" id="chatArea">
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-hero">
+          <div class="hero-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="40" fill="url(#heroGrad)"/>
+              <path d="M40 22v36M22 40h36" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="heroGrad" x1="0" y1="0" x2="80" y2="80">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1>Hello, I'm MediBot</h1>
+          <p>Your AI-powered health companion. I'm here to provide reliable medical information, help you understand symptoms, and guide you towards better health decisions.</p>
+        </div>
+
+        <div class="welcome-cards">
+          <div class="welcome-card" data-topic="What are the most common symptoms I should never ignore?">
+            <div class="card-icon">🔍</div>
+            <div class="card-text">
+              <strong>Symptom Checker</strong>
+              <span>Understand what your symptoms might mean</span>
+            </div>
+          </div>
+          <div class="welcome-card" data-topic="What preventive health screenings should I have at my age?">
+            <div class="card-icon">🛡️</div>
+            <div class="card-text">
+              <strong>Preventive Care</strong>
+              <span>Screenings, vaccines & healthy habits</span>
+            </div>
+          </div>
+          <div class="welcome-card" data-topic="How can I prepare good questions for my doctor's appointment?">
+            <div class="card-icon">🩺</div>
+            <div class="card-text">
+              <strong>Doctor Prep</strong>
+              <span>Make the most of your appointments</span>
+            </div>
+          </div>
+          <div class="welcome-card" data-topic="What are evidence-based ways to manage stress and anxiety?">
+            <div class="card-icon">🧘</div>
+            <div class="card-text">
+              <strong>Wellness Guide</strong>
+              <span>Mental & physical wellbeing tips</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Container -->
+      <div class="messages-container" id="messagesContainer"></div>
+    </div>
+
+    <!-- Input Area -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="messageInput"
+          class="message-input"
+          placeholder="Describe your symptoms or ask a health question…"
+          rows="1"
+          maxlength="2000"
+        ></textarea>
+        <div class="input-actions">
+          <span class="char-count" id="charCount">0/2000</span>
+          <button class="send-btn" id="sendBtn" disabled aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="input-disclaimer">MediBot provides general health information, not medical advice. For emergencies, call <strong>112</strong>.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
