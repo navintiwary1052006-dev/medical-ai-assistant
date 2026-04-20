@@ -1,28 +1,26 @@
-# 🏥 MediBot — AI Medical Assistant
+# MediBot - AI Medical Assistant
 
-A professional, full-stack AI-powered medical chatbot built with **Node.js**, **Express**, and the **Anthropic Claude API**. Features a beautiful, responsive frontend UI with real-time chat.
-
----
-
-## ✨ Features
-
-- 🤖 **AI-Powered** — Driven by Claude claude-opus-4-5 (Anthropic's latest model)
-- 💬 **Conversational** — Maintains full session context across a conversation
-- 🎨 **Professional UI** — Clean clinical design with smooth animations
-- 📱 **Responsive** — Works perfectly on mobile, tablet, and desktop
-- 🚦 **Rate Limited** — Protects your API quota (50 requests / 15 min)
-- 🔒 **Secure** — Helmet.js headers, CORS protection, input validation
-- ⚡ **Quick Topics** — One-click access to common health questions
-- 🚨 **Emergency Guidance** — Always highlights when to seek emergency care
+A professional, full-stack AI-powered medical chatbot built with **Node.js**, **Express**, and the **Groq API**. Features a beautiful, responsive frontend UI with real-time chat.
 
 ---
 
-## 📁 Project Structure
+## Features
+
+- AI-powered chat with Groq
+- Conversational session memory
+- Responsive medical assistant UI
+- Built-in rate limiting and security middleware
+- Quick-topic health prompts
+- Emergency-care guidance
+
+---
+
+## Project Structure
 
 ```
 medical-chatbot/
 ├── backend/
-│   ├── server.js          # Express server + Anthropic integration
+│   ├── server.js          # Express server + Groq integration
 │   ├── package.json       # Node.js dependencies
 │   └── .env.example       # Environment variable template
 ├── frontend/
@@ -34,11 +32,11 @@ medical-chatbot/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - **Node.js** v18 or higher
-- An **Anthropic API key** (get one at [console.anthropic.com](https://console.anthropic.com/))
+- A **Groq API key** (get one at [console.groq.com](https://console.groq.com/))
 
 ### 1. Install Dependencies
 
@@ -51,15 +49,15 @@ npm install
 
 ```bash
 # Copy the example file
-cp .env.example .env
+copy .env.example .env
 
 # Edit .env and add your API key
-nano .env   # or open with any text editor
+notepad .env
 ```
 
 Your `.env` should look like:
 ```
-ANTHROPIC_API_KEY=sk-ant-api03-xxxxxxxx...
+GROQ_API_KEY=gsk_your_groq_api_key_here
 PORT=3000
 NODE_ENV=development
 ```
@@ -76,11 +74,11 @@ npm run dev
 
 ### 4. Open the App
 
-Visit **[http://localhost:3000](http://localhost:3000)** in your browser. 🎉
+Visit **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -103,42 +101,42 @@ curl -X POST http://localhost:3000/api/chat \
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `ANTHROPIC_API_KEY` | *(required)* | Your Anthropic API key |
+| `GROQ_API_KEY` | *(required)* | Your Groq API key |
 | `PORT` | `3000` | Server port |
 | `NODE_ENV` | `development` | Environment mode |
 | `ALLOWED_ORIGIN` | `*` | CORS allowed origin |
 
 ---
 
-## 🏗️ Deployment
+## Deployment
 
 ### Deploy to Railway
 1. Push code to GitHub
 2. Connect to [railway.app](https://railway.app)
-3. Add `ANTHROPIC_API_KEY` as an environment variable
-4. Deploy! 🚂
+3. Add `GROQ_API_KEY` as an environment variable
+4. Deploy
 
 ### Deploy to Render
 1. Create new Web Service on [render.com](https://render.com)
 2. Set root directory to `backend/`
 3. Build command: `npm install`
 4. Start command: `node server.js`
-5. Add `ANTHROPIC_API_KEY` env var
+5. Add `GROQ_API_KEY` env var
 
 ### Deploy to Heroku
 ```bash
 heroku create your-medibot
-heroku config:set ANTHROPIC_API_KEY=sk-ant-...
+heroku config:set GROQ_API_KEY=gsk_...
 git push heroku main
 ```
 
 ---
 
-## ⚠️ Medical Disclaimer
+## Medical Disclaimer
 
 MediBot is designed to provide **general health information only**. It is **not** a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or qualified health provider.
 
@@ -146,11 +144,11 @@ For medical emergencies: **Call 112 (India) or your local emergency number immed
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| AI Model | Anthropic Claude claude-opus-4-5 |
+| AI Model | Groq `llama-3.3-70b-versatile` |
 | Backend | Node.js + Express |
 | Frontend | Vanilla HTML/CSS/JavaScript |
 | Fonts | Google Fonts (DM Serif Display + DM Sans) |
@@ -158,6 +156,6 @@ For medical emergencies: **Call 112 (India) or your local emergency number immed
 
 ---
 
-## 📄 License
+## License
 
-MIT License — feel free to use and modify for your projects.
+MIT License - feel free to use and modify for your projects.

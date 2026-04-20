@@ -1,7 +1,30 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    MediBot — Frontend Application Logic
    ───────────────────────────────────────────────────────────────────────────── */
-const API_BASE = "http://127.0.0.1:3000";
+function resolveApiBase() {
+  const metaApiBase = document
+    .querySelector('meta[name="medibot-api-base"]')
+    ?.getAttribute("content")
+    ?.trim();
+
+  if (metaApiBase) return metaApiBase.replace(/\/$/, "");
+
+  const { protocol, hostname, port, origin } = window.location;
+  const isHttp = protocol === "http:" || protocol === "https:";
+  const isBackendOrigin =
+    isHttp &&
+    (port === "3000" || (origin === "http://127.0.0.1:3000") || (origin === "http://localhost:3000"));
+
+  if (isBackendOrigin) return origin;
+
+  if (hostname === "127.0.0.1" || hostname === "localhost" || protocol === "file:") {
+    return "http://127.0.0.1:3000";
+  }
+
+  return origin;
+}
+
+const API_BASE = resolveApiBase();
 
 // ── DOM Elements ──────────────────────────────────────────────────────────────
 const chatArea         = document.getElementById("chatArea");
@@ -84,7 +107,7 @@ async function initSession() {
     sessionStorage.setItem("medibot_session", sessionId);
   } catch (e) {
     console.error("Failed to create session:", e);
-    showError("Could not connect to the server. Please check that the backend is running.");
+    showError(`Could not connect to ${API_BASE}. Start the backend server and try again.`);
   }
 }
 

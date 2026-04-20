@@ -1,4 +1,5 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -6,10 +7,14 @@ const morgan = require("morgan");
 const rateLimit = require("express-rate-limit");
 const Groq = require("groq-sdk");
 const { v4: uuidv4 } = require("uuid");
-const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+if (!process.env.GROQ_API_KEY) {
+  console.error("Missing GROQ_API_KEY. Add it to medical-chatbot/backend/.env");
+  process.exit(1);
+}
 
 // ── Groq Client ─────────────────────────────────────────
 const groq = new Groq({
